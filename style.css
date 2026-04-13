@@ -1,0 +1,251 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 页面主体样式 */
+body {
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* 游戏容器 */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 游戏标题 */
+.game-title {
+    color: #fff;
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5),
+                 0 0 40px rgba(0, 255, 136, 0.3);
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+}
+
+/* 信息面板 */
+.info-panel {
+    display: flex;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.info-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.info-value {
+    color: #00ff88;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+/* 画布容器 */
+.canvas-wrapper {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(0, 255, 136, 0.1);
+}
+
+/* 游戏画布 */
+#gameCanvas {
+    display: block;
+    background: #0d1b2a;
+    border: 3px solid #00ff88;
+    border-radius: 10px;
+}
+
+/* 遮罩层通用样式 */
+.pause-overlay,
+.game-over-overlay,
+.start-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    border-radius: 10px;
+    z-index: 10;
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 暂停遮罩 */
+.pause-text {
+    color: #ffd700;
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    margin-bottom: 15px;
+}
+
+.pause-hint {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.2rem;
+}
+
+/* 游戏结束遮罩 */
+.game-over-text {
+    color: #ff4757;
+    font-size: 3rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255, 71, 87, 0.5);
+    margin-bottom: 20px;
+}
+
+.final-score {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+}
+
+.final-score span {
+    color: #00ff88;
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+/* 重新开始按钮 */
+.restart-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #1a1a2e;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4);
+}
+
+.restart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 255, 136, 0.6);
+}
+
+.restart-btn:active {
+    transform: translateY(-1px);
+}
+
+/* 开始游戏遮罩 */
+.start-text {
+    color: #00ff88;
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
+    margin-bottom: 20px;
+}
+
+.start-hint {
+    color: #ffd700;
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+.controls-hint {
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    line-height: 1.8;
+}
+
+.controls-hint p:first-child {
+    color: #00ff88;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* 游戏说明 */
+.game-instructions {
+    display: flex;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px 25px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.instruction-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.normal-food {
+    background: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.bonus-food {
+    background: #ff4757;
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+}
+
+/* 响应式设计 */
+@media (max-width: 650px) {
+    .game-title {
+        font-size: 1.8rem;
+    }
+    
+    .info-panel {
+        gap: 15px;
+        padding: 10px 20px;
+    }
+    
+    .info-value {
+        font-size: 1.2rem;
+    }
+    
+    #gameCanvas {
+        width: 350px;
+        height: 350px;
+    }
+    
+    .game-instructions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
